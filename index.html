@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAP Markets — Lender Partner Questionnaire</title>
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #2a3d5e;
+    --gold: #c9a84c;
+    --gold-light: #e6d5a0;
+    --bg: #f8f7f4;
+    --white: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #6b7280;
+    --border: #d1d5db;
+    --section-bg: #ffffff;
+    --error: #dc2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .header .gold-bar {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 16px auto;
+    border-radius: 2px;
+  }
+  .header h2 {
+    font-size: 20px;
+    font-weight: 400;
+    opacity: 0.92;
+    margin-bottom: 12px;
+  }
+  .header p {
+    font-size: 14px;
+    opacity: 0.75;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+
+  /* INTRO NOTE */
+  .intro-note {
+    background: var(--white);
+    border-left: 4px solid var(--gold);
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: var(--text-light);
+  }
+  .intro-note strong { color: var(--text); }
+
+  /* SECTIONS */
+  .section {
+    background: var(--section-bg);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header .num {
+    background: var(--gold);
+    color: var(--navy);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-body {
+    padding: 24px;
+  }
+
+  /* FORM ELEMENTS */
+  .field-group {
+    margin-bottom: 20px;
+  }
+  .field-group:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  label .hint {
+    font-weight: 400;
+    color: var(--text-light);
+    font-size: 12px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .row { display: flex; gap: 16px; }
+  .row > .field-group { flex: 1; }
+
+  @media (max-width: 640px) {
+    .row { flex-direction: column; gap: 0; }
+  }
+
+  /* CHECKBOX / RADIO GRIDS */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .checkbox-grid label {
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: background 0.15s;
+  }
+  .checkbox-grid label:hover {
+    background: #f3f4f6;
+  }
+  .checkbox-grid input[type="checkbox"],
+  .checkbox-grid input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--navy);
+    flex-shrink: 0;
+  }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .radio-group label {
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .radio-group label:hover {
+    border-color: var(--gold);
+    background: #fdfcf8;
+  }
+  .radio-group input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--navy);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 20px 0;
+  }
+
+  /* SUB-LABEL */
+  .sub-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* SUBMIT */
+  .submit-section {
+    text-align: center;
+    padding: 32px 0;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    border: none;
+    padding: 16px 48px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26,39,68,0.3);
+  }
+  .submit-note {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 12px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--text-light);
+    border-top: 1px solid #e5e7eb;
+  }
+  .footer a { color: var(--navy); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CAP Markets</h1>
+  <div class="gold-bar"></div>
+  <h2>Lending Partner Questionnaire</h2>
+  <p>Help us understand your current lending parameters so we can send you the right deals, faster.</p>
+</div>
+
+<div class="container">
+
+  <div class="intro-note">
+    <strong>Thank you for taking the time to complete this questionnaire.</strong> Your responses will help our originations team match you with qualified borrowers and deals that fit your credit box. All information will be kept confidential and used solely for deal-matching purposes. If a question doesn't apply to your institution, feel free to leave it blank.
+  </div>
+
+  <form action="https://formsubmit.co/commercial@pactcap.com" method="POST">
+    <input type="hidden" name="_subject" value="Lending Partner Questionnaire">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="_next" value="">
+    <input type="text" name="_honey" style="display:none">
+
+    <!-- ===== SECTION 1: LENDER IDENTIFICATION ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">1</span> Lender Identification
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field-group">
+            <label for="institution_name">Institution / Company Name *</label>
+            <input type="text" id="institution_name" name="Institution Name" required>
+          </div>
+          <div class="field-group">
+            <label for="lender_type">Lender Type *</label>
+            <select id="lender_type" name="Lender Type">
+              <option value="">Select...</option>
+              <option>Commercial Bank</option>
+              <option>Credit Union</option>
+              <option>Life Insurance Company</option>
+              <option>CMBS / Conduit</option>
+              <option>Agency (Fannie / Freddie / FHA-HUD)</option>
+              <option>Debt Fund</option>
+              <option>Private / Bridge Lender</option>
+              <option>Hard Money</option>
+              <option>SBA Lender (7a / 504)</option>
+              <option>USDA Lender</option>
+              <option>REIT / Mortgage REIT</option>
+              <option>Family Office</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label for="contact_name">Primary Contact Name *</label>
+            <input type="text" id="contact_name" name="Contact Name" required>
+          </div>
+          <div class="field-group">
+            <label for="contact_title">Title</label>
+            <input type="text" id="contact_title" name="Contact Title">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label for="contact_email">Email *</label>
+            <input type="email" id="contact_email" name="Contact Email">
+          </div>
+          <div class="field-group">
+            <label for="contact_phone">Phone</label>
+            <input type="tel" id="contact_phone" name="Contact Phone">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label for="website">Company Website</label>
+            <input type="text" id="website" name="Website" placeholder="https://">
+          </div>
+          <div class="field-group">
+            <label for="nmls">NMLS # <span class="hint">(if applicable)</span></label>
+            <input type="text" id="nmls" name="NMLS Number">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 2: GEOGRAPHIC FOOTPRINT ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">2</span> Geographic Footprint
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Lending Geography *</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Lending Geography" value="Nationwide"> Nationwide</label>
+            <label><input type="radio" name="Lending Geography" value="Regional (Multi-State)"> Regional (Multi-State)</label>
+            <label><input type="radio" name="Lending Geography" value="Single State Only"> Single State Only</label>
+            <label><input type="radio" name="Lending Geography" value="Specific MSAs Only"> Specific MSAs Only</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="states_served">States / Markets Served <span class="hint">(list all that apply)</span></label>
+          <input type="text" id="states_served" name="States Served" placeholder="e.g., CA, AZ, NV, TX, FL — or 'All 50 States'">
+        </div>
+        <div class="field-group">
+          <label for="preferred_markets">Preferred / Target Markets <span class="hint">(where you're most competitive)</span></label>
+          <input type="text" id="preferred_markets" name="Preferred Markets" placeholder="e.g., Southern California, Phoenix MSA, South Florida">
+        </div>
+        <div class="field-group">
+          <label for="excluded_markets">Markets or States You Avoid</label>
+          <input type="text" id="excluded_markets" name="Excluded Markets" placeholder="e.g., Rural tertiary markets, NY rent-stabilized">
+        </div>
+        <div class="field-group">
+          <label>Market Tier Preference</label>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="Market Tier" value="Primary / Gateway"> Primary / Gateway</label>
+            <label><input type="checkbox" name="Market Tier" value="Secondary"> Secondary</label>
+            <label><input type="checkbox" name="Market Tier" value="Tertiary"> Tertiary</label>
+            <label><input type="checkbox" name="Market Tier" value="Rural"> Rural</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 3: LOAN PARAMETERS ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">3</span> Loan Parameters
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field-group">
+            <label for="loan_min">Minimum Loan Amount *</label>
+            <input type="text" id="loan_min" name="Minimum Loan Amount" placeholder="e.g., $500,000">
+          </div>
+          <div class="field-group">
+            <label for="loan_max">Maximum Loan Amount *</label>
+            <input type="text" id="loan_max" name="Maximum Loan Amount" placeholder="e.g., $25,000,000">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <div class="field-group">
+            <label for="max_ltv_purchase">Max LTV — Purchase</label>
+            <input type="text" id="max_ltv_purchase" name="Max LTV Purchase" placeholder="e.g., 75%">
+          </div>
+          <div class="field-group">
+            <label for="max_ltv_rt_refi">Max LTV — Rate & Term Refi</label>
+            <input type="text" id="max_ltv_rt_refi" name="Max LTV Rate Term Refi" placeholder="e.g., 75%">
+          </div>
+          <div class="field-group">
+            <label for="max_ltv_co_refi">Max LTV — Cash-Out Refi</label>
+            <input type="text" id="max_ltv_co_refi" name="Max LTV Cash Out Refi" placeholder="e.g., 65%">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label for="max_ltc">Max LTC <span class="hint">(construction / value-add)</span></label>
+            <input type="text" id="max_ltc" name="Max LTC" placeholder="e.g., 80%">
+          </div>
+          <div class="field-group">
+            <label for="min_dscr">Minimum DSCR</label>
+            <input type="text" id="min_dscr" name="Minimum DSCR" placeholder="e.g., 1.25x">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 4: PROPERTY TYPES ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">4</span> Property Types Financed
+      </div>
+      <div class="section-body">
+        <label>Select all property types you actively finance:</label>
+        <div style="margin-top:10px" class="checkbox-grid">
+          <label><input type="checkbox" name="Property Types" value="Multifamily (5+ units)"> Multifamily (5+ units)</label>
+          <label><input type="checkbox" name="Property Types" value="Retail — Anchored"> Retail — Anchored</label>
+          <label><input type="checkbox" name="Property Types" value="Retail — Strip / Unanchored"> Retail — Strip / Unanchored</label>
+          <label><input type="checkbox" name="Property Types" value="Office — Suburban"> Office — Suburban</label>
+          <label><input type="checkbox" name="Property Types" value="Office — CBD"> Office — CBD</label>
+          <label><input type="checkbox" name="Property Types" value="Industrial / Warehouse"> Industrial / Warehouse</label>
+          <label><input type="checkbox" name="Property Types" value="Self-Storage"> Self-Storage</label>
+          <label><input type="checkbox" name="Property Types" value="Hospitality — Flagged"> Hospitality — Flagged</label>
+          <label><input type="checkbox" name="Property Types" value="Hospitality — Unflagged"> Hospitality — Unflagged</label>
+          <label><input type="checkbox" name="Property Types" value="Mixed-Use"> Mixed-Use</label>
+          <label><input type="checkbox" name="Property Types" value="Medical / Healthcare"> Medical / Healthcare</label>
+          <label><input type="checkbox" name="Property Types" value="NNN — Single Tenant"> NNN — Single Tenant</label>
+          <label><input type="checkbox" name="Property Types" value="NNN — Multi-Tenant"> NNN — Multi-Tenant</label>
+          <label><input type="checkbox" name="Property Types" value="Mobile Home Park / MHC"> Mobile Home Park / MHC</label>
+          <label><input type="checkbox" name="Property Types" value="Student Housing"> Student Housing</label>
+          <label><input type="checkbox" name="Property Types" value="Senior Living / Assisted Living"> Senior Living / Assisted Living</label>
+          <label><input type="checkbox" name="Property Types" value="Gas Station / C-Store"> Gas Station / C-Store</label>
+          <label><input type="checkbox" name="Property Types" value="Car Wash"> Car Wash</label>
+          <label><input type="checkbox" name="Property Types" value="Cannabis-Related RE"> Cannabis-Related RE</label>
+          <label><input type="checkbox" name="Property Types" value="Agriculture / Ag Land"> Agriculture / Ag Land</label>
+          <label><input type="checkbox" name="Property Types" value="Land — Entitled"> Land — Entitled</label>
+          <label><input type="checkbox" name="Property Types" value="Land — Raw / Unentitled"> Land — Raw / Unentitled</label>
+          <label><input type="checkbox" name="Property Types" value="1-4 Unit Residential (Investor)"> 1-4 Unit Residential (Investor)</label>
+          <label><input type="checkbox" name="Property Types" value="SFR Rental Portfolios"> SFR Rental Portfolios</label>
+          <label><input type="checkbox" name="Property Types" value="Special Purpose"> Special Purpose</label>
+          <label><input type="checkbox" name="Property Types" value="Owner-Occupied CRE"> Owner-Occupied CRE</label>
+        </div>
+        <div class="field-group" style="margin-top:16px">
+          <label for="prop_other">Other Property Types <span class="hint">(please specify)</span></label>
+          <input type="text" id="prop_other" name="Other Property Types" placeholder="e.g., Data Centers, Parking Garages, Marinas">
+        </div>
+        <div class="field-group">
+          <label for="prop_excluded">Property Types You Do NOT Finance</label>
+          <input type="text" id="prop_excluded" name="Excluded Property Types" placeholder="e.g., Gas Stations, Cannabis, Raw Land">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 5: LOAN TYPES ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">5</span> Loan Products Offered
+      </div>
+      <div class="section-body">
+        <label>Select all loan products you offer:</label>
+        <div style="margin-top:10px" class="checkbox-grid">
+          <label><input type="checkbox" name="Loan Products" value="Permanent / Term"> Permanent / Term</label>
+          <label><input type="checkbox" name="Loan Products" value="Bridge / Transitional"> Bridge / Transitional</label>
+          <label><input type="checkbox" name="Loan Products" value="Ground-Up Construction"> Ground-Up Construction</label>
+          <label><input type="checkbox" name="Loan Products" value="Construction-to-Perm"> Construction-to-Perm</label>
+          <label><input type="checkbox" name="Loan Products" value="Value-Add / Rehab"> Value-Add / Rehab</label>
+          <label><input type="checkbox" name="Loan Products" value="SBA 7(a)"> SBA 7(a)</label>
+          <label><input type="checkbox" name="Loan Products" value="SBA 504"> SBA 504</label>
+          <label><input type="checkbox" name="Loan Products" value="USDA B&I"> USDA B&I</label>
+          <label><input type="checkbox" name="Loan Products" value="Mezzanine"> Mezzanine</label>
+          <label><input type="checkbox" name="Loan Products" value="Preferred Equity"> Preferred Equity</label>
+          <label><input type="checkbox" name="Loan Products" value="Line of Credit / Revolving"> Line of Credit / Revolving</label>
+          <label><input type="checkbox" name="Loan Products" value="CMBS / Conduit"> CMBS / Conduit</label>
+          <label><input type="checkbox" name="Loan Products" value="Agency (Fannie/Freddie)"> Agency (Fannie/Freddie)</label>
+          <label><input type="checkbox" name="Loan Products" value="FHA-HUD"> FHA-HUD</label>
+        </div>
+        <div class="field-group" style="margin-top:16px">
+          <label for="loan_other">Other Loan Products <span class="hint">(please specify)</span></label>
+          <input type="text" id="loan_other" name="Other Loan Products">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 6: RATE & PRICING ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">6</span> Rate & Pricing
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Rate Type</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Rate Type" value="Fixed Only"> Fixed Only</label>
+            <label><input type="radio" name="Rate Type" value="Floating Only"> Floating Only</label>
+            <label><input type="radio" name="Rate Type" value="Both Fixed & Floating"> Both Fixed & Floating</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Index / Benchmark <span class="hint">(select all that apply)</span></label>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="Index" value="U.S. Treasury"> U.S. Treasury</label>
+            <label><input type="checkbox" name="Index" value="SOFR"> SOFR</label>
+            <label><input type="checkbox" name="Index" value="Prime"> Prime</label>
+            <label><input type="checkbox" name="Index" value="Swap Rate"> Swap Rate</label>
+            <label><input type="checkbox" name="Index" value="Other"> Other</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label for="spread_range">Typical Spread Over Index <span class="hint">(bps)</span></label>
+            <input type="text" id="spread_range" name="Spread Range" placeholder="e.g., 175 – 275 bps">
+          </div>
+          <div class="field-group">
+            <label for="origination_fee">Origination / Lender Fee</label>
+            <input type="text" id="origination_fee" name="Origination Fee" placeholder="e.g., 0.50% – 1.00%">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label for="exit_fee">Exit Fee <span class="hint">(if applicable)</span></label>
+            <input type="text" id="exit_fee" name="Exit Fee" placeholder="e.g., 0.50% or None">
+          </div>
+          <div class="field-group">
+            <label for="prepay">Prepayment Penalty Structure</label>
+            <select id="prepay" name="Prepayment Penalty">
+              <option value="">Select...</option>
+              <option>Yield Maintenance</option>
+              <option>Defeasance</option>
+              <option>Step-Down (e.g., 5-4-3-2-1)</option>
+              <option>Lockout Period + Step-Down</option>
+              <option>Flexible / Negotiable</option>
+              <option>None</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="prepay_details">Prepayment Penalty Details <span class="hint">(describe step-down schedule, lockout period, etc.)</span></label>
+          <input type="text" id="prepay_details" name="Prepay Details" placeholder="e.g., 2-year lockout, then 5-4-3-2-1 step-down">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 7: TERM & STRUCTURE ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">7</span> Term & Structure
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Available Loan Terms <span class="hint">(select all that apply)</span></label>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="Loan Terms" value="6 months"> 6 months</label>
+            <label><input type="checkbox" name="Loan Terms" value="12 months"> 12 months</label>
+            <label><input type="checkbox" name="Loan Terms" value="18 months"> 18 months</label>
+            <label><input type="checkbox" name="Loan Terms" value="24 months"> 24 months</label>
+            <label><input type="checkbox" name="Loan Terms" value="3 years"> 3 years</label>
+            <label><input type="checkbox" name="Loan Terms" value="5 years"> 5 years</label>
+            <label><input type="checkbox" name="Loan Terms" value="7 years"> 7 years</label>
+            <label><input type="checkbox" name="Loan Terms" value="10 years"> 10 years</label>
+            <label><input type="checkbox" name="Loan Terms" value="15 years"> 15 years</label>
+            <label><input type="checkbox" name="Loan Terms" value="20 years"> 20 years</label>
+            <label><input type="checkbox" name="Loan Terms" value="25 years"> 25 years</label>
+            <label><input type="checkbox" name="Loan Terms" value="30 years"> 30 years</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Amortization Options <span class="hint">(select all that apply)</span></label>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="Amortization" value="20-year"> 20-year</label>
+            <label><input type="checkbox" name="Amortization" value="25-year"> 25-year</label>
+            <label><input type="checkbox" name="Amortization" value="30-year"> 30-year</label>
+            <label><input type="checkbox" name="Amortization" value="35-year"> 35-year</label>
+            <label><input type="checkbox" name="Amortization" value="Fully Amortizing"> Fully Amortizing</label>
+            <label><input type="checkbox" name="Amortization" value="Interest Only (Full Term)"> Interest Only (Full Term)</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label>Interest-Only Period Available?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="IO Available" value="Yes"> Yes</label>
+              <label><input type="radio" name="IO Available" value="No"> No</label>
+              <label><input type="radio" name="IO Available" value="Case by Case"> Case by Case</label>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="io_period">If yes, typical IO period</label>
+            <input type="text" id="io_period" name="IO Period" placeholder="e.g., 1-3 years, Full term">
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="field-group">
+          <label>Recourse Requirement</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Recourse" value="Full Recourse"> Full Recourse</label>
+            <label><input type="radio" name="Recourse" value="Partial Recourse / Burn-Off"> Partial Recourse / Burn-Off</label>
+            <label><input type="radio" name="Recourse" value="Non-Recourse Available"> Non-Recourse Available</label>
+            <label><input type="radio" name="Recourse" value="Depends on Deal Size"> Depends on Deal Size</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="nonrecourse_threshold">Minimum Loan Size for Non-Recourse <span class="hint">(if applicable)</span></label>
+          <input type="text" id="nonrecourse_threshold" name="Non-Recourse Threshold" placeholder="e.g., $5M+">
+        </div>
+        <div class="field-group">
+          <label>Do you allow secondary / subordinate financing?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Subordinate Financing" value="Yes"> Yes</label>
+            <label><input type="radio" name="Subordinate Financing" value="No"> No</label>
+            <label><input type="radio" name="Subordinate Financing" value="Case by Case"> Case by Case</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 8: BORROWER REQUIREMENTS ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">8</span> Borrower Requirements
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Deposit / Banking Relationship Required?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Deposit Relationship" value="Yes — Required"> Yes — Required</label>
+            <label><input type="radio" name="Deposit Relationship" value="Preferred, Not Required"> Preferred, Not Required</label>
+            <label><input type="radio" name="Deposit Relationship" value="No Requirement"> No Requirement</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="deposit_details">If required, describe the deposit requirement</label>
+          <input type="text" id="deposit_details" name="Deposit Requirement Details" placeholder="e.g., 10% of loan amount in operating accounts">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 9: UNDERWRITING & CLOSING ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">9</span> Underwriting & Closing Process
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field-group">
+            <label for="closing_timeline">Typical Closing Timeline</label>
+            <select id="closing_timeline" name="Closing Timeline">
+              <option value="">Select...</option>
+              <option>Under 30 days</option>
+              <option>30 – 45 days</option>
+              <option>45 – 60 days</option>
+              <option>60 – 90 days</option>
+              <option>90+ days</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="app_fee">Application / Underwriting Fee</label>
+            <input type="text" id="app_fee" name="Application Fee" placeholder="e.g., $5,000, None, Refundable deposit">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label for="gf_deposit">Good Faith / Rate Lock Deposit</label>
+            <input type="text" id="gf_deposit" name="Good Faith Deposit" placeholder="e.g., 1% of loan amount, refundable at close">
+          </div>
+          <div class="field-group">
+            <label for="third_party_costs">Third-Party Report Costs <span class="hint">(paid by borrower?)</span></label>
+            <select id="third_party_costs" name="Third Party Costs">
+              <option value="">Select...</option>
+              <option>Borrower pays all</option>
+              <option>Lender pays, rolled into loan</option>
+              <option>Split</option>
+              <option>Varies</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Rate Lock Timing</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Rate Lock Timing" value="At Application"> At Application</label>
+            <label><input type="radio" name="Rate Lock Timing" value="At Closing"> At Closing</label>
+            <label><input type="radio" name="Rate Lock Timing" value="Either / Flexible"> Either / Flexible</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label>If rate lock is available, is a rate lock fee required?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="Rate Lock Fee" value="Yes"> Yes</label>
+              <label><input type="radio" name="Rate Lock Fee" value="No"> No</label>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="rate_lock_fee_details">Rate Lock Fee Details <span class="hint">(if applicable)</span></label>
+            <input type="text" id="rate_lock_fee_details" name="Rate Lock Fee Details" placeholder="e.g., 0.25% of loan amount, refundable at close">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Appraisal Process</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Appraisal" value="In-House"> In-House</label>
+            <label><input type="radio" name="Appraisal" value="Third-Party (Ordered by Lender)"> Third-Party (Ordered by Lender)</label>
+            <label><input type="radio" name="Appraisal" value="Third-Party (Borrower May Provide)"> Third-Party (Borrower May Provide)</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Environmental Requirements</label>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="Environmental" value="Phase I Always Required"> Phase I Always Required</label>
+            <label><input type="checkbox" name="Environmental" value="Phase I Waived Under Threshold"> Phase I Waived Under Threshold</label>
+            <label><input type="checkbox" name="Environmental" value="Phase II If Triggered"> Phase II If Triggered</label>
+            <label><input type="checkbox" name="Environmental" value="Transaction Screen Accepted"> Transaction Screen Accepted</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="env_notes">Environmental Notes</label>
+          <input type="text" id="env_notes" name="Environmental Notes" placeholder="e.g., Phase I waived under $500K, Transaction screen OK for NNN">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 10: DEAL CRITERIA & SPECIAL PROGRAMS ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">10</span> Deal Criteria & Special Programs
+      </div>
+      <div class="section-body">
+        <div class="row">
+          <div class="field-group">
+            <label for="min_occupancy">Minimum Occupancy / Lease-Up Requirement</label>
+            <input type="text" id="min_occupancy" name="Minimum Occupancy" placeholder="e.g., 85% stabilized, 75% for bridge">
+          </div>
+          <div class="field-group">
+            <label for="min_dscr_actual">Minimum Actual DSCR at Funding</label>
+            <input type="text" id="min_dscr_actual" name="Min DSCR at Funding" placeholder="e.g., 1.20x actual, 1.25x amortizing">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field-group">
+            <label>Owner-Occupied vs. Investor?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="Owner Occupied" value="Investor Only"> Investor Only</label>
+              <label><input type="radio" name="Owner Occupied" value="Owner-Occupied Only"> Owner-Occupied Only</label>
+              <label><input type="radio" name="Owner Occupied" value="Both"> Both</label>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Value-Add / Transitional Deals?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="Value Add" value="Yes"> Yes</label>
+              <label><input type="radio" name="Value Add" value="No — Stabilized Only"> No — Stabilized Only</label>
+              <label><input type="radio" name="Value Add" value="Light Value-Add OK"> Light Value-Add OK</label>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Lease-Up / Pre-Stabilized Financing?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Lease Up" value="Yes"> Yes</label>
+            <label><input type="radio" name="Lease Up" value="No"> No</label>
+            <label><input type="radio" name="Lease Up" value="Case by Case"> Case by Case</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Specialty Programs <span class="hint">(select all that apply)</span></label>
+          <div class="checkbox-grid">
+            <label><input type="checkbox" name="Specialty Programs" value="Green / Energy Efficiency"> Green / Energy Efficiency</label>
+            <label><input type="checkbox" name="Specialty Programs" value="Affordable Housing / LIHTC"> Affordable Housing / LIHTC</label>
+            <label><input type="checkbox" name="Specialty Programs" value="Opportunity Zones"> Opportunity Zones</label>
+            <label><input type="checkbox" name="Specialty Programs" value="PACE Financing"> PACE Financing</label>
+            <label><input type="checkbox" name="Specialty Programs" value="Historic Tax Credit"> Historic Tax Credit</label>
+            <label><input type="checkbox" name="Specialty Programs" value="EB-5"> EB-5</label>
+            <label><input type="checkbox" name="Specialty Programs" value="NMTC"> NMTC</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="niche_notes">Anything Unique About Your Credit Box?</label>
+          <textarea id="niche_notes" name="Unique Credit Box Notes" placeholder="e.g., We excel at gas station/C-store, no limit on rural ag land, flexible on borrower experience for NNN deals..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 11: CURRENT MARKET APPETITE ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">11</span> Current Market Appetite
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label>Current Lending Appetite *</label>
+          <div class="radio-group">
+            <label><input type="radio" name="Current Appetite" value="Actively Growing — Looking for Volume"> Actively Growing — Looking for Volume</label>
+            <label><input type="radio" name="Current Appetite" value="Selectively Lending"> Selectively Lending</label>
+            <label><input type="radio" name="Current Appetite" value="On Pause / Limited"> On Pause / Limited</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="hot_sectors">Sectors You're Most Active In Right Now</label>
+          <input type="text" id="hot_sectors" name="Hot Sectors" placeholder="e.g., Industrial, Multifamily, NNN">
+        </div>
+        <div class="field-group">
+          <label for="paused_sectors">Property Types Currently On Hold or Restricted</label>
+          <input type="text" id="paused_sectors" name="Paused Sectors" placeholder="e.g., Office, Hospitality (unflagged)">
+        </div>
+        <div class="field-group">
+          <label for="best_way_submit">Preferred Way to Receive Deals From CAP Markets</label>
+          <select id="best_way_submit" name="Preferred Submission Method">
+            <option value="">Select...</option>
+            <option>Email a loan summary / sizer</option>
+            <option>Upload to your portal</option>
+            <option>Phone call first</option>
+            <option>Formal loan application package</option>
+            <option>No preference</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="submission_email">Deal Submission Email <span class="hint">(if different from contact email above)</span></label>
+          <input type="text" id="submission_email" name="Submission Email" placeholder="e.g., submissions@bank.com">
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SECTION 12: ADDITIONAL NOTES ===== -->
+    <div class="section">
+      <div class="section-header">
+        <span class="num">12</span> Additional Notes
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label for="additional_notes">Is there anything else we should know about your lending program, recent changes to your credit box, or specific deal types you'd like us to send your way?</label>
+          <textarea id="additional_notes" name="Additional Notes" rows="5" placeholder="Any additional information you'd like to share..."></textarea>
+        </div>
+        <div class="field-group">
+          <label for="last_updated">Date Completed</label>
+          <input type="text" id="last_updated" name="Date Completed" placeholder="Auto-filled" onfocus="this.value=new Date().toLocaleDateString('en-US')">
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <button type="submit" class="submit-btn">Submit Questionnaire</button>
+      <p class="submit-note">Your responses will be sent securely to the CAP Markets originations team.<br>We'll be in touch if we have deals that match your lending parameters.</p>
+    </div>
+
+  </form>
+</div>
+
+<div class="footer">
+  &copy; 2026 CAP Markets &nbsp;|&nbsp; <a href="mailto:commercial@pactcap.com">commercial@pactcap.com</a>
+</div>
+
+
+</body>
+</html>
